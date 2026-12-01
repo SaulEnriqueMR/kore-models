@@ -4,6 +4,7 @@ type BuzonFiscal struct {
 	Version       string                   `xml:"version,attr" bson:"Version" json:"Version"`
 	TipoDocumento TipoDocumentoBuzonFiscal `xml:"TipoDocumento" bson:"TipoDocumento" json:"TipoDocumento"`
 	Receptor      ReceptorBuzonFiscal      `xml:"Receptor" bson:"Receptor" json:"Receptor"`
+	Cfd           CfdBuzonFiscal           `xml:"CFD" bson:"Cfd" json:"Cfd"`
 	Destino       DestinoBuzonFiscal       `xml:"Destino" bson:"Destino" json:"Destino"`
 	Extra         []ExtraBuzonFiscal       `xml:"Extra" bson:"Extra" json:"Extra"`
 }

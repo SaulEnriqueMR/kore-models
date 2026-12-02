@@ -65,7 +65,8 @@ func MyFilename(d *xml.Decoder) (string, error) {
 			if se.Name.Local == "Extranjero" {
 				for _, attributes := range se.Attr {
 					if strings.ToLower(attributes.Name.Local) == "nomdenrazsocr" {
-						ReceptorRfc = strings.TrimSpace(strings.ReplaceAll(attributes.Value, " ", "_"))
+						// ReceptorRfc = strings.TrimSpace(strings.ReplaceAll(attributes.Value, " ", "_"))
+						ReceptorRfc = ReceptorRazSocR(attributes.Value)
 						break
 					}
 					if strings.ToLower(attributes.Name.Local) == "numregidtrib" && ReceptorRfc == "" {
@@ -111,4 +112,14 @@ func MyFilename(d *xml.Decoder) (string, error) {
 	summarized.Fecha = Fecha
 
 	return summarized.GetFileName(), nil
+}
+
+func ReceptorRazSocR(value string) string {
+	if len(value) == 0 {
+		return ""
+	}
+	// remove if there a more thatn 2 spaces in the string
+	value = strings.Join(strings.Fields(value), " ")
+	return strings.ReplaceAll(strings.TrimSpace(value), " ", "_")
+
 }
